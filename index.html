@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pesan</title>
+  <title>Pesan Terenkripsi</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
     <div class="form-view" id="formView" hidden>
       <header>
         <h1>Buat Pesan</h1>
-        <p class="subtitle">Isi form di bawah, URL siap pakai akan muncul di bawah</p>
+        <p class="subtitle">Isi form di bawah, URL akan di-generate otomatis</p>
       </header>
       <form id="msgForm" novalidate>
         <div class="field">
@@ -25,21 +25,21 @@
         </div>
         <div class="field">
           <label for="content">Content</label>
-          <textarea id="content" name="content" placeholder="Isi pesan" maxlength="1000" rows="4"></textarea>
+          <textarea id="content" name="content" placeholder="Isi pesan (terenkripsi)" maxlength="1000" rows="4"></textarea>
         </div>
-        <button type="submit" class="btn-primary">Generate URL</button>
+        <button type="submit" class="btn-primary">Buat URL</button>
       </form>
       <div class="result" id="result" hidden>
-        <label>URL siap pakai:</label>
+        <label>URL siap pakai</label>
         <div class="url-box">
           <code id="generatedUrl"></code>
           <button type="button" class="copy-btn" id="copyBtn" aria-label="Salin URL">Salin</button>
         </div>
-        <p class="hint">Buka URL ini atau bagikan ke teman</p>
+        <p class="hint">Bagikan URL ke teman anda untuk lihat pesan ini</p>
       </div>
     </div>
 
-    <!-- Display mode (with params) -->
+    <!-- Display mode (with encrypted data param) -->
     <div class="display-view" id="displayView" hidden>
       <article class="card">
         <div class="row">
@@ -56,10 +56,10 @@
         </div>
       </article>
       <footer class="display-footer">
-        <a href="/" class="back-link">← Buat pesan baru</a>
+        <a href="/" class="back-link">Buat pesan versi anda</a>
       </footer>
     </div>
   </div>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

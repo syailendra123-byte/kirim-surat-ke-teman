@@ -2,12 +2,14 @@
   "name": "web-multi-parameter",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "npx serve .",
-    "deploy": "vercel --prod"
+    "dev": "node dev-server.js",
+    "build": "node build.js",
+    "deploy": "vercel --prod",
+    "generate-key": "node -e \"console.log(require('crypto').randomBytes(32).toString('base64'))\""
   },
   "devDependencies": {
-    "serve": "^14.2.0",
     "vercel": "^34.0.0"
   }
 }

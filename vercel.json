@@ -1,7 +1,6 @@
 {
-  "buildCommand": "echo 'No build step'",
+  "buildCommand": "node build.js",
   "outputDirectory": ".",
-  "devCommand": "npx serve .",
   "cleanUrls": true,
   "trailingSlash": false
 }
