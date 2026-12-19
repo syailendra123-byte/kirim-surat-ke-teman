@@ -1,0 +1,13 @@
+{
+  "name": "web-multi-parameter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "deploy": "vercel --prod"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "vercel": "^34.0.0"
+  }
+}

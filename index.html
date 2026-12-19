@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container" id="app">
+    <!-- Form mode (no params) -->
+    <div class="form-view" id="formView" hidden>
+      <header>
+        <h1>Buat Pesan</h1>
+        <p class="subtitle">Isi form di bawah, URL siap pakai akan muncul di bawah</p>
+      </header>
+      <form id="msgForm" novalidate>
+        <div class="field">
+          <label for="from">From</label>
+          <input type="text" id="from" name="from" placeholder="Nama pengirim" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="for">For</label>
+          <input type="text" id="for" name="for" placeholder="Nama penerima" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="content">Content</label>
+          <textarea id="content" name="content" placeholder="Isi pesan" maxlength="1000" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Generate URL</button>
+      </form>
+      <div class="result" id="result" hidden>
+        <label>URL siap pakai:</label>
+        <div class="url-box">
+          <code id="generatedUrl"></code>
+          <button type="button" class="copy-btn" id="copyBtn" aria-label="Salin URL">Salin</button>
+        </div>
+        <p class="hint">Buka URL ini atau bagikan ke teman</p>
+      </div>
+    </div>
+
+    <!-- Display mode (with params) -->
+    <div class="display-view" id="displayView" hidden>
+      <article class="card">
+        <div class="row">
+          <span class="label">From</span>
+          <div class="value empty" id="fromVal">—</div>
+        </div>
+        <div class="row">
+          <span class="label">For</span>
+          <div class="value empty" id="forVal">—</div>
+        </div>
+        <div class="row">
+          <span class="label">Content</span>
+          <div class="value empty" id="contentVal">—</div>
+        </div>
+      </article>
+      <footer class="display-footer">
+        <a href="/" class="back-link">← Buat pesan baru</a>
+      </footer>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
