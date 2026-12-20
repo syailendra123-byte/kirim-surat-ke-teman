@@ -44,6 +44,9 @@ const MIME_TYPES = {
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.ttf': 'font/ttf',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
 };
 
 function injectKey(content) {
@@ -88,6 +91,15 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': contentType });
     res.end(body);
   });
+});
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`❌ Port ${PORT} sudah dipakai proses lain. Matikan dulu server lama, atau jalankan: pkill -f "[d]ev-server.js"`);
+  } else {
+    console.error(err);
+  }
+  process.exit(1);
 });
 
 server.listen(PORT, () => {

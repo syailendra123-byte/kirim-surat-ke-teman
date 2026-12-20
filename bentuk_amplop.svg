@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <!-- Gradasi badan amplop -->
+    <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="100%" stop-color="#f0e2c0"/>
+    </linearGradient>
+
+    <!-- Gradasi tutup amplop -->
+    <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f9efd8"/>
+      <stop offset="100%" stop-color="#e3d0a6"/>
+    </linearGradient>
+
+    <!-- Bayangan lembut -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6"
+                    flood-color="#000000" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- Badan amplop -->
+    <rect x="20" y="40" width="360" height="200" rx="8"
+          fill="url(#bodyGrad)" stroke="#c9b48a" stroke-width="2"/>
+
+    <!-- Lipatan samping (garis diagonal dari bawah ke tengah) -->
+    <path d="M 20 240 L 200 155 L 380 240"
+          fill="none" stroke="#d8c8a0" stroke-width="1.5"
+          stroke-dasharray="5 5" stroke-linecap="round"/>
+
+    <!-- Tutup amplop (segitiga terlipat ke bawah) -->
+    <path d="M 20 40 L 380 40 L 200 155 Z"
+          fill="url(#flapGrad)" stroke="#c9b48a"
+          stroke-width="2" stroke-linejoin="round"/>
+
+    <!-- Aksen ujung lipatan -->
+    <circle cx="200" cy="155" r="3" fill="#c9b48a"/>
+  </g>
+</svg>

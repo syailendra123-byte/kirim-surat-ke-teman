@@ -3,63 +3,77 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pesan Terenkripsi</title>
+  <title>Kirim surat ke teman</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="container" id="app">
-    <!-- Form mode (no params) -->
-    <div class="form-view" id="formView" hidden>
-      <header>
-        <h1>Buat Pesan</h1>
-        <p class="subtitle">Isi form di bawah, URL akan di-generate otomatis</p>
-      </header>
-      <form id="msgForm" novalidate>
-        <div class="field">
-          <label for="from">From</label>
-          <input type="text" id="from" name="from" placeholder="Nama pengirim" maxlength="100">
-        </div>
-        <div class="field">
-          <label for="for">For</label>
-          <input type="text" id="for" name="for" placeholder="Nama penerima" maxlength="100">
-        </div>
-        <div class="field">
-          <label for="content">Content</label>
-          <textarea id="content" name="content" placeholder="Isi pesan (terenkripsi)" maxlength="1000" rows="4"></textarea>
-        </div>
-        <button type="submit" class="btn-primary">Buat URL</button>
-      </form>
-      <div class="result" id="result" hidden>
-        <label>URL siap pakai</label>
-        <div class="url-box">
-          <code id="generatedUrl"></code>
-          <button type="button" class="copy-btn" id="copyBtn" aria-label="Salin URL">Salin</button>
-        </div>
-        <p class="hint">Bagikan URL ke teman anda untuk lihat pesan ini</p>
-      </div>
-    </div>
+  <main class="page" id="page">
+    <header class="hero" id="hero">
+      <h1 class="hero-title">Kirim surat ke teman</h1>
+      <p class="hero-sub" id="heroSub">Kirim kata yang tak sempat kamu ucapkan.</p>
+    </header>
 
-    <!-- Display mode (with encrypted data param) -->
-    <div class="display-view" id="displayView" hidden>
-      <article class="card">
-        <div class="row">
-          <span class="label">From</span>
-          <div class="value empty" id="fromVal">—</div>
+    <p class="mail-hint mail-hint--above" id="aboveHint" hidden>klik surat untuk membuka</p>
+
+    <section class="mail-stage" id="mailStage">
+      <div class="mail-letter" id="mailLetter" aria-hidden="true">
+        <div class="letter-form" id="letterForm" hidden>
+          <form id="msgForm" novalidate>
+            <div class="field">
+              <label for="from">from</label>
+              <input type="text" id="from" name="from" maxlength="100" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="for">for</label>
+              <input type="text" id="for" name="for" maxlength="100" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="content">content</label>
+              <textarea id="content" name="content" maxlength="1000" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn-primary" id="buatBtn" disabled>Buat URL</button>
+          </form>
         </div>
-        <div class="row">
-          <span class="label">For</span>
-          <div class="value empty" id="forVal">—</div>
+
+        <div class="letter-read" id="letterRead" hidden>
+          <div class="read-lines" id="readLines"></div>
+          <p class="tap-hint" id="tapHint" hidden>ketuk untuk lanjut</p>
         </div>
-        <div class="row">
-          <span class="label">Content</span>
-          <div class="value empty" id="contentVal">—</div>
-        </div>
-      </article>
-      <footer class="display-footer">
-        <a href="/" class="back-link">Buat pesan versi anda</a>
-      </footer>
-    </div>
-  </div>
+      </div>
+
+      <div class="mail-envelope" id="mailEnvelope" role="button" tabindex="0" aria-expanded="false" aria-label="Buka surat">
+        <svg class="env-body" viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fffaf0"/>
+              <stop offset="100%" stop-color="#f0e2c0"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="396" height="276" rx="10" fill="url(#bodyGrad)" stroke="#c9b48a" stroke-width="2"/>
+          <path d="M 2 278 L 200 168 L 398 278" fill="none" stroke="#d8c8a0" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+        </svg>
+        <svg class="env-flap" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9efd8"/>
+              <stop offset="100%" stop-color="#e3d0a6"/>
+            </linearGradient>
+          </defs>
+          <path d="M 2 2 L 398 2 L 200 158 Z" fill="url(#flapGrad)" stroke="#c9b48a" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <p class="mail-hint mail-hint--below" id="belowHint" hidden>klik surat untuk membuka</p>
+
+    <section class="url-result" id="result" hidden>
+      <div class="url-box">
+        <code id="generatedUrl"></code>
+        <button type="button" class="copy-btn" id="copyBtn">Salin</button>
+      </div>
+      <p class="result-hint">Bagikan URL ke teman anda untuk lihat pesan ini</p>
+    </section>
+  </main>
   <script type="module" src="script.js"></script>
 </body>
 </html>
